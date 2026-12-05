@@ -101,7 +101,7 @@ export default function HomeView() {
         {/* Central Search Bar */}
         <div className="w-full max-w-3xl sm:max-w-4xl text-left">
           <SearchBar defaultRegion="euw" />
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="mt-3 flex items-center justify-start px-1">
             <Link
               href={`/${locale}/multisearch`}
               className="inline-flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-3.5 py-1.5 text-xs font-bold text-amber-300 transition-all shadow-sm hover:border-amber-500/50"
@@ -110,9 +110,6 @@ export default function HomeView() {
               <span>{t('multisearch.homeCta')}</span>
               <ChevronRight className="h-3.5 w-3.5 opacity-70" />
             </Link>
-            <span className="text-[11px] text-zinc-500 hidden sm:inline">
-              {t('multisearch.pasteHint')}
-            </span>
           </div>
         </div>
 
