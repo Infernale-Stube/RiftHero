@@ -14,6 +14,7 @@ import {
   Coins,
   User,
   Swords,
+  Users,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { RecentSearchItem, SummonerSearchResult } from '@/types';
@@ -22,6 +23,7 @@ import { getChampionIconUrl, getItemIconUrl, getProfileIconUrl } from '@/lib/ddr
 import championPositionsRaw from '@/lib/championPositions.json';
 import { fetchItemsRosterApi, searchSummonersApi } from '@/lib/api';
 import { fetchDDragonItemsList } from '@/lib/ddragon';
+import { isMultiSearchInput, parseMultiSearchInput } from '@/lib/multisearchParser';
 
 const PLATFORM_TO_REGION: Record<string, { plat: string; reg: string }> = {
   EUW: { plat: 'EUW1', reg: 'euw' },
@@ -312,6 +314,22 @@ export default function SearchBar({
     return parseMatchIdQuery(input, region);
   }, [input, region]);
 
+  // Multi-Search detection (e.g. comma-separated Riot IDs or lobby chat)
+  const detectedMultiSearch = useMemo(() => {
+    if (!isMultiSearchInput(input)) return null;
+    const parsed = parseMultiSearchInput(input, region, 10);
+    return parsed.summoners.length >= 2 ? parsed.summoners : null;
+  }, [input, region]);
+
+  const navigateToMultiSearch = (summoners: string[], reg: string) => {
+    setIsFocused(false);
+    router.push(
+      `/${locale}/multisearch?region=${encodeURIComponent(reg)}&summoners=${encodeURIComponent(
+        summoners.join(',')
+      )}`
+    );
+  };
+
   const navigateToMatch = (reg: string, matchId: string) => {
     setIsFocused(false);
     router.push(`/${locale}/match/${reg}/${encodeURIComponent(matchId)}`);
@@ -377,6 +395,12 @@ export default function SearchBar({
     // 0. Match ID Check
     if (detectedMatch) {
       navigateToMatch(detectedMatch.region, detectedMatch.matchId);
+      return;
+    }
+
+    // 0.5 Multi-Search Check
+    if (detectedMultiSearch) {
+      navigateToMultiSearch(detectedMultiSearch, region);
       return;
     }
 
@@ -505,6 +529,16 @@ export default function SearchBar({
               setInput(e.target.value);
               if (error) setError(null);
             }}
+            onPaste={(e) => {
+              const pasted = e.clipboardData.getData('text');
+              if (pasted && isMultiSearchInput(pasted)) {
+                const parsed = parseMultiSearchInput(pasted, region, 10);
+                if (parsed.summoners.length >= 2) {
+                  e.preventDefault();
+                  navigateToMultiSearch(parsed.summoners, region);
+                }
+              }
+            }}
             placeholder={
               compact
                 ? locale === 'de'
@@ -566,6 +600,41 @@ export default function SearchBar({
           {/* CASE A: User entered a search query -> Show matching Summoners (DB), Champions, Items & Summoner Action */}
           {trimmedQuery.length > 0 ? (
             <div className="flex flex-col gap-2">
+              {/* 0.5 MULTI-SEARCH DETECTED */}
+              {detectedMultiSearch && (
+                <div className="pb-1.5 border-b border-white/[0.06]">
+                  <div className="flex items-center gap-1.5 px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                    <Users className="h-3.5 w-3.5" />
+                    <span>
+                      {locale === 'de'
+                        ? `Multi-Search erkannt (${detectedMultiSearch.length} Spieler)`
+                        : `Multi-Search Detected (${detectedMultiSearch.length} Players)`}
+                    </span>
+                  </div>
+                  <div
+                    onClick={() => navigateToMultiSearch(detectedMultiSearch, region)}
+                    className="group flex cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-all shadow-sm"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400">
+                        <Users className="h-4 w-4" />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-sm font-black text-white group-hover:text-amber-400 transition-colors truncate">
+                          {detectedMultiSearch.join(', ')}
+                        </span>
+                        <span className="text-xs text-zinc-400">
+                          {locale === 'de'
+                            ? 'Alle im Multi-Search prüfen'
+                            : 'Scout all in Multi-Search'}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 text-amber-400 transform group-hover:translate-x-1 transition-transform shrink-0" />
+                  </div>
+                </div>
+              )}
+
               {/* 0. MATCH ID DETECTED */}
               {detectedMatch && (
                 <div className="pb-1.5 border-b border-white/[0.06]">

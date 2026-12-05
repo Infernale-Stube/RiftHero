@@ -682,5 +682,130 @@ export interface CounterPickPoolResponse {
   recommendations: CounterPickPoolRecommendation[];
 }
 
+export type MultiSearchRole = 'TOP' | 'JUNGLE' | 'MID' | 'ADC' | 'SUPPORT';
+
+export interface MultiSearchRoleStat {
+  role: MultiSearchRole;
+  games: number;
+  wins: number;
+  winrate: number;
+  percentage: number;
+}
+
+export interface MultiSearchRankInfo {
+  queueType: string;
+  tier: string;
+  rank: string;
+  leaguePoints: number;
+  wins: number;
+  losses: number;
+  winrate: number;
+  peakTier?: string | null;
+  peakRank?: string | null;
+  peakLp?: number | null;
+}
+
+export interface MultiSearchRecentMatch {
+  matchId: string;
+  championId: number;
+  championName: string;
+  win: boolean;
+  isRemake: boolean;
+  kills: number;
+  deaths: number;
+  assists: number;
+  kda: number;
+  cs: number;
+  csPerMinute: number;
+  queueId: number;
+  queueName: string;
+  gameCreation: number;
+  gameDuration: number;
+  teamPosition: string | null;
+  heroScore: number | null;
+  lpDelta: number | null;
+}
+
+export interface MultiSearchTopChampion {
+  championId: number;
+  championName: string;
+  games: number;
+  wins: number;
+  losses: number;
+  winrate: number;
+  kills: number;
+  deaths: number;
+  assists: number;
+  kda: number;
+  avgCsPerMin: number;
+}
+
+export interface MultiSearchPlayerResult {
+  query: string;
+  gameName: string;
+  tagLine: string;
+  region: string;
+  platform: string;
+  status: 'ready' | 'fetching' | 'not_found';
+  isStale: boolean;
+  isUpdating: boolean;
+  puuid: string | null;
+  profileIconId: number;
+  summonerLevel: number;
+  lastFetchedAt: string | null;
+  soloRank: MultiSearchRankInfo | null;
+  flexRank: MultiSearchRankInfo | null;
+  roles: MultiSearchRoleStat[];
+  mainRole: MultiSearchRole | null;
+  recentSummary: {
+    games: number;
+    wins: number;
+    losses: number;
+    winrate: number;
+    avgKills: number;
+    avgDeaths: number;
+    avgAssists: number;
+    kda: number;
+    avgCsPerMin: number;
+    avgVisionScore: number;
+    avgHeroScore: number | null;
+    streak: { type: 'win' | 'loss'; count: number } | null;
+  } | null;
+  topChampions: MultiSearchTopChampion[];
+  recentMatches: MultiSearchRecentMatch[];
+  premadeGroup: PremadeGroupInfo | null;
+}
+
+export interface MultiSearchTeamSummary {
+  totalPlayers: number;
+  resolvedPlayers: number;
+  updatingPlayers: number;
+  notFoundPlayers: number;
+  averageRank: {
+    tier: string;
+    division: string;
+    lp: number;
+    formatted: string;
+    count: number;
+  } | null;
+  averageWinrate: number | null;
+  premades: Array<{
+    groupId: number;
+    label: string;
+    size: number;
+    gamesTogether: number;
+    members: Array<{ gameName: string; tagLine: string; puuid: string }>;
+  }>;
+  roleCounts: Record<MultiSearchRole, number>;
+}
+
+export interface MultiSearchResponse {
+  region: string;
+  queue: string;
+  players: MultiSearchPlayerResult[];
+  teamSummary: MultiSearchTeamSummary;
+}
+
+
 
 

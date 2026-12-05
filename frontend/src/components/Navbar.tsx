@@ -14,6 +14,7 @@ import {
   ChevronRight,
   Swords,
   Crosshair,
+  Users,
 } from 'lucide-react';
 import SearchBar from './SearchBar';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -109,6 +110,12 @@ export default function Navbar() {
       icon: Crosshair,
       isActive: Boolean(pathname?.includes('/counterpicks')),
     },
+    {
+      href: `/${locale}/multisearch`,
+      label: t('nav.multisearch') || 'Multi-Search',
+      icon: Users,
+      isActive: Boolean(pathname?.includes('/multisearch')),
+    },
   ].sort((a, b) => a.label.localeCompare(b.label, locale));
 
   const navItems = [homeNavItem, ...secondaryNavItems];
@@ -161,8 +168,19 @@ export default function Navbar() {
             </div>
           )}
 
-          {/* Right: Language Switcher */}
-          <div className="flex items-center gap-3">
+          {/* Right: Quick Multi-Search + Language Switcher */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <Link
+              href={`/${locale}/multisearch`}
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold border transition-all ${
+                pathname?.includes('/multisearch')
+                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                  : 'bg-white/[0.04] text-zinc-300 border-white/[0.08] hover:text-amber-300 hover:border-amber-500/30 hover:bg-white/[0.08]'
+              }`}
+            >
+              <Users className="h-3.5 w-3.5 text-amber-400" />
+              <span>{t('nav.multisearch') || 'Multi-Search'}</span>
+            </Link>
             <LanguageSwitcher />
           </div>
         </div>

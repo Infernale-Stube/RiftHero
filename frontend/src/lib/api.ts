@@ -16,6 +16,7 @@ import {
   CounterPickMetaResponse,
   CounterPickChampionResponse,
   CounterPickPoolResponse,
+  MultiSearchResponse,
 } from '@/types';
 
 export function getApiBaseUrl(): string {
@@ -566,6 +567,27 @@ export async function fetchPoolCounterPicks(params: {
   } catch {
     return null;
   }
+}
+
+export async function fetchMultiSearchApi(params: {
+  region: string;
+  summoners: string[];
+  queue?: string;
+}): Promise<MultiSearchResponse> {
+  const baseUrl = getApiBaseUrl();
+  const res = await fetch(`${baseUrl}/multisearch`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    const errData = await res.json().catch(() => ({}));
+    throw new Error(errData.message || `Multi-Search failed (Status ${res.status})`);
+  }
+
+  return await res.json();
 }
 
 

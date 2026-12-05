@@ -10,6 +10,7 @@ import { metaRoutes } from './routes/meta';
 import { championsRoutes } from './routes/champions';
 import { itemRoutes } from './routes/items';
 import { counterpickRoutes } from './routes/counterpicks';
+import { multisearchRoutes } from './routes/multisearch';
 import { disconnectPrisma } from '../db/prisma';
 import { initDDragonScheduler } from '../riot/ddragon';
 import { loadQueuesFromDb } from '../services/gameMetadataService';
@@ -51,6 +52,7 @@ export async function buildServer() {
       await apiScope.register(metaRoutes);
       await apiScope.register(itemRoutes);
       await apiScope.register(counterpickRoutes);
+      await apiScope.register(multisearchRoutes);
     },
     { prefix: '/api' }
   );

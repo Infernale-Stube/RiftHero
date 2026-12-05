@@ -26,6 +26,7 @@ export interface TranslationDictionary {
     masteries: string;
     challenges: string;
     matches: string;
+    multisearch: string;
   };
   navigation: {
     home: string;
@@ -33,6 +34,7 @@ export interface TranslationDictionary {
     items: string;
     tierList: string;
     counterpicks: string;
+    multisearch: string;
   };
   home: {
     heroBadge: string;
@@ -564,6 +566,67 @@ export interface TranslationDictionary {
     gamesLabel: string;
     inspectChampion: string;
   };
+  multisearch: {
+    badge: string;
+    pageTitle: string;
+    pageSubtitle: string;
+    inputLabel: string;
+    inputPlaceholder: string;
+    pasteHint: string;
+    detectedPlayers: string;
+    maxPlayersHint: string;
+    truncatedNotice: string;
+    searchButton: string;
+    searching: string;
+    clearButton: string;
+    loadExampleButton: string;
+    copyShareLink: string;
+    linkCopied: string;
+    syncingBanner: string;
+    queueAll: string;
+    queueSolo: string;
+    queueFlex: string;
+    sortDefault: string;
+    sortRank: string;
+    sortWinrate: string;
+    sortKda: string;
+    teamOverviewTitle: string;
+    avgTeamRank: string;
+    avgWinrate: string;
+    detectedPremades: string;
+    noPremades: string;
+    gamesTogether: string;
+    roleCoverage: string;
+    duplicateRole: string;
+    unranked: string;
+    soloQueue: string;
+    flexQueue: string;
+    recentGames: string;
+    winStreak: string;
+    lossStreak: string;
+    avgKda: string;
+    avgHeroScore: string;
+    mainRoles: string;
+    topChampions: string;
+    matchHistory: string;
+    noMatchesYet: string;
+    notFoundTitle: string;
+    notFoundDesc: string;
+    syncingPlayer: string;
+    viewProfile: string;
+    removePlayer: string;
+    emptyStateTitle: string;
+    emptyStateDesc: string;
+    tip1Title: string;
+    tip1Desc: string;
+    tip2Title: string;
+    tip2Desc: string;
+    tip3Title: string;
+    tip3Desc: string;
+    searchBarDetectTitle: string;
+    searchBarDetectAction: string;
+    homeCta: string;
+  };
 }
 
 export const translations: Record<Locale, TranslationDictionary> = {
@@ -593,6 +656,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       masteries: 'Masteries',
       challenges: 'Challenges',
       matches: 'Match History',
+      multisearch: 'Multi-Search',
     },
     navigation: {
       home: 'Startseite',
@@ -600,6 +664,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       items: 'Items',
       tierList: 'Tier List',
       counterpicks: 'Counter Picks',
+      multisearch: 'Multi-Search',
     },
     home: {
       heroBadge: 'League of Legends Scouting & Stats',
@@ -1133,6 +1198,67 @@ export const translations: Record<Locale, TranslationDictionary> = {
       gamesLabel: 'Spiele',
       inspectChampion: 'Matchups ansehen',
     },
+    multisearch: {
+      badge: 'Lobby Scouting & Multi-Search',
+      pageTitle: 'LoL Multi-Search',
+      pageSubtitle: 'Füge den Champion-Select-Chat ein oder gib mehrere Riot IDs ein, um dein gesamtes Team in Sekunden zu scouten.',
+      inputLabel: 'Champion-Select-Chat oder Riot IDs einfügen',
+      inputPlaceholder: 'Beispiel:\nAgurin #EUW ist der Lobby beigetreten\nBrokenBlade #EUW ist der Lobby beigetreten\nCaps #EUW joined the lobby\n\nOder kommagetrennt: Player1#EUW, Player2#EUW',
+      pasteHint: 'Unterstützt "ist der Lobby beigetreten", "joined the lobby", Zeilenumbrüche & Kommas',
+      detectedPlayers: '{count} Spieler erkannt',
+      maxPlayersHint: 'Max. 10 Spieler',
+      truncatedNotice: 'Es werden maximal 10 Spieler gleichzeitig analysiert.',
+      searchButton: 'Lobby analysieren',
+      searching: 'Analysiere Lobby...',
+      clearButton: 'Leeren',
+      loadExampleButton: 'Beispiel einfügen',
+      copyShareLink: 'Link kopieren',
+      linkCopied: 'Kopiert!',
+      syncingBanner: '{count} Spieler werden gerade im Hintergrund mit der Riot API synchronisiert...',
+      queueAll: 'Alle Queues',
+      queueSolo: 'Solo/Duo',
+      queueFlex: 'Flex',
+      sortDefault: 'Eingabe-Reihenfolge',
+      sortRank: 'Nach Rang',
+      sortWinrate: 'Nach Winrate',
+      sortKda: 'Nach KDA',
+      teamOverviewTitle: 'Lobby-Übersicht',
+      avgTeamRank: 'Ø Team-Rang',
+      avgWinrate: 'Ø Winrate',
+      detectedPremades: 'Erkannte Premades',
+      noPremades: 'Keine Premades erkannt',
+      gamesTogether: '{count} gemeinsame Spiele',
+      roleCoverage: 'Rollenverteilung',
+      duplicateRole: 'Doppelt',
+      unranked: 'Unranked',
+      soloQueue: 'Solo/Duo',
+      flexQueue: 'Flex',
+      recentGames: 'Letzte {count} Spiele',
+      winStreak: '{count}W Streak',
+      lossStreak: '{count}L Streak',
+      avgKda: 'Ø KDA',
+      avgHeroScore: 'Ø Hero Score',
+      mainRoles: 'Positionen',
+      topChampions: 'Meistgespielte Champions',
+      matchHistory: 'Letzte Matches',
+      noMatchesYet: 'Noch keine Matches gespeichert',
+      notFoundTitle: 'Spieler nicht gefunden',
+      notFoundDesc: 'Riot ID konnte in dieser Region nicht gefunden werden.',
+      syncingPlayer: 'Lade Matches...',
+      viewProfile: 'Profil öffnen',
+      removePlayer: 'Entfernen',
+      emptyStateTitle: 'Bereit für dein Champion-Select-Scouting',
+      emptyStateDesc: 'Kopiere einfach die Beitrittsnachrichten aus der League of Legends Lobby (Strg+C) und füge sie oben ein.',
+      tip1Title: 'Lobby-Chat einfügen',
+      tip1Desc: 'Markiere alle "... ist der Lobby beigetreten" oder "... joined the lobby" Zeilen im LoL-Client.',
+      tip2Title: 'Premades & Streaks erkennen',
+      tip2Desc: 'Sieh sofort, wer zusammen Duo/Trio spielt, auf welcher Lane Spieler mainen und ob sie auf einer Win- oder Loss-Streak sind.',
+      tip3Title: 'Hero Score & Champion-Pool',
+      tip3Desc: 'Überprüfe Top-Champions, Winrates und durchschnittliche Hero Scores jedes Mitspielers auf einen Blick.',
+      searchBarDetectTitle: 'Multi-Search erkannt ({count} Spieler)',
+      searchBarDetectAction: 'Alle im Multi-Search prüfen →',
+      homeCta: 'Multi-Search (Lobby-Check)',
+    },
   },
   en: {
     common: {
@@ -1160,6 +1286,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       masteries: 'Masteries',
       challenges: 'Challenges',
       matches: 'Match History',
+      multisearch: 'Multi-Search',
     },
     navigation: {
       home: 'Homepage',
@@ -1167,6 +1294,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       items: 'Items',
       tierList: 'Tier List',
       counterpicks: 'Counter Picks',
+      multisearch: 'Multi-Search',
     },
     home: {
       heroBadge: 'League of Legends Scouting & Stats',
@@ -1699,6 +1827,67 @@ export const translations: Record<Locale, TranslationDictionary> = {
       noMatchupsFound: 'No matchups found.',
       gamesLabel: 'Games',
       inspectChampion: 'Inspect matchups',
+    },
+    multisearch: {
+      badge: 'Lobby Scouting & Multi-Search',
+      pageTitle: 'LoL Multi-Search',
+      pageSubtitle: 'Paste your Champion Select chat or enter multiple Riot IDs to scout your entire lobby in seconds.',
+      inputLabel: 'Paste Champion Select chat or Riot IDs',
+      inputPlaceholder: 'Example:\nAgurin #EUW joined the lobby\nBrokenBlade #EUW joined the lobby\nCaps #EUW joined the lobby\n\nOr comma-separated: Player1#EUW, Player2#EUW',
+      pasteHint: 'Supports "joined the lobby", "ist der Lobby beigetreten", newlines & commas',
+      detectedPlayers: '{count} players detected',
+      maxPlayersHint: 'Max 10 players',
+      truncatedNotice: 'Analyzing up to 10 players at once.',
+      searchButton: 'Analyze Lobby',
+      searching: 'Analyzing Lobby...',
+      clearButton: 'Clear',
+      loadExampleButton: 'Load Example',
+      copyShareLink: 'Copy Link',
+      linkCopied: 'Copied!',
+      syncingBanner: '{count} player(s) are currently syncing from Riot API in the background...',
+      queueAll: 'All Queues',
+      queueSolo: 'Solo/Duo',
+      queueFlex: 'Flex',
+      sortDefault: 'Input Order',
+      sortRank: 'By Rank',
+      sortWinrate: 'By Winrate',
+      sortKda: 'By KDA',
+      teamOverviewTitle: 'Lobby Summary',
+      avgTeamRank: 'Avg Team Rank',
+      avgWinrate: 'Avg Winrate',
+      detectedPremades: 'Detected Premades',
+      noPremades: 'No premades detected',
+      gamesTogether: '{count} games together',
+      roleCoverage: 'Role Coverage',
+      duplicateRole: 'Overlap',
+      unranked: 'Unranked',
+      soloQueue: 'Solo/Duo',
+      flexQueue: 'Flex',
+      recentGames: 'Last {count} Games',
+      winStreak: '{count}W Streak',
+      lossStreak: '{count}L Streak',
+      avgKda: 'Avg KDA',
+      avgHeroScore: 'Avg Hero Score',
+      mainRoles: 'Positions',
+      topChampions: 'Most Played Champions',
+      matchHistory: 'Recent Matches',
+      noMatchesYet: 'No matches recorded yet',
+      notFoundTitle: 'Player not found',
+      notFoundDesc: 'Riot ID could not be found in this region.',
+      syncingPlayer: 'Syncing matches...',
+      viewProfile: 'Open Profile',
+      removePlayer: 'Remove',
+      emptyStateTitle: 'Ready for Champion Select Scouting',
+      emptyStateDesc: 'Simply copy the join messages from your League of Legends lobby chat (Ctrl+C) and paste them above.',
+      tip1Title: 'Paste Lobby Chat',
+      tip1Desc: 'Copy all "... joined the lobby" or "... ist der Lobby beigetreten" lines straight from the LoL client.',
+      tip2Title: 'Spot Premades & Streaks',
+      tip2Desc: 'Instantly see Duo/Trio premades, main roles, autofills, and current win or loss streaks.',
+      tip3Title: 'Hero Score & Champion Pool',
+      tip3Desc: 'Check each teammate\'s top champions, winrates, and average Hero Scores side by side.',
+      searchBarDetectTitle: 'Multi-Search detected ({count} players)',
+      searchBarDetectAction: 'Scout all in Multi-Search →',
+      homeCta: 'Multi-Search (Lobby Check)',
     },
   },
 };
